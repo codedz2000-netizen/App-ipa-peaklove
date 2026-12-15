@@ -1,0 +1,25 @@
+name: Build PeakLove IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Run build script
+        run: |
+          chmod +x build_ipa.sh sync_web.sh
+          ./build_ipa.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeakLove-IPA
+          path: "**/*.ipa"
